@@ -1,0 +1,282 @@
+<!-- PLANO DE NARRATIVA: 1. Visão Geral (Melhor Horário) -> 2. Comparação Semanal (Gráfico) -> 3. Detalhamento Estratégico (Flowchart HTML/CSS) -> 4. Finais de Semana (Cards) --><!-- PALETA ESCOLHIDA: "Sophisticated & Mysterious". CORES: Fundo #120A1A, Accent #A420FF, Secondary Accent #7B00D3, Text #F0E0FF. GRÁFICO: Amarelo/Laranja Vibrante. --><!-- VISUALIZAÇÕES: Big Number Card (HTML/CSS), Horizontal Bar Chart (Chart.js), Custom Flow Diagram (HTML/CSS), Day Cards (HTML/CSS). CONFIRMAÇÃO: NÃO foi usado SVG nem Mermaid JS. --><html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infográfico: Melhores Horários para Stories</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.7.1/dist/chart.min.js"></script>
+    <style>
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            /* Altura base para dispositivos maiores, ajustada com Tailwind */
+            height: 400px;
+            max-height: 500px;
+        }
+        @media (min-width: 640px) {
+            .flow-arrow-path {
+                width: 100%;
+                height: 1px;
+                background-color: #7B00D3; /* Ajustado para roxo secundário */
+                position: absolute;
+                top: 50%;
+                left: 0;
+            }
+        }
+    </style>
+</head>
+<body class="bg-[#120A1A] text-[#F0E0FF] font-sans min-h-screen p-4 sm:p-8">
+
+    <!-- Header Section --><header class="text-center mb-12">
+        <p class="text-xl sm:text-2xl font-bold text-[#7B00D3] mb-2 tracking-widest uppercase">
+            BLACK 360
+        </p>
+        <h1 class="text-4xl sm:text-5xl font-extrabold text-[#A420FF] leading-tight">
+            Estratégia de Conteúdo: Melhores Horários para Stories no Comércio
+        </h1>
+        <p class="mt-4 text-xl text-[#7B00D3]">
+            Maximize o alcance e vendas no Instagram com timing perfeito para cada objetivo.
+        </p>
+    </header>
+
+    <!-- Section 1: KPI - O Melhor Horário de Todos --><section class="mb-12">
+        <h2 class="text-3xl font-bold mb-6 text-center text-[#F0E0FF]">1. O Ponto Alto das Vendas</h2>
+        <p class="text-center text-lg mb-8 max-w-4xl mx-auto">
+            A análise do fluxo de usuários aponta um horário de pico de engajamento e conversão. Este período deve ser reservado para suas ofertas mais fortes e *Call to Actions* (CTAs) decisivos.
+        </p>
+        <div class="bg-gray-900 p-8 rounded-xl shadow-2xl border-b-8 border-[#A420FF] max-w-md mx-auto">
+            <div class="text-center">
+                <p class="text-5xl font-black text-[#A420FF] tracking-tighter">19h — 22h</p>
+                <p class="text-2xl font-semibold mt-2 text-[#7B00D3]">SEGUNDA A SEXTA</p>
+                <p class="mt-4 text-lg text-white font-medium">É o horário que mais vende!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Comparação de Impacto (Gráfico de Barras) --><section class="mb-12">
+        <h2 class="text-3xl font-bold mb-6 text-center text-[#F0E0FF]">2. Impacto de Engajamento Diário (Seg-Sex)</h2>
+        <p class="text-center text-lg mb-8 max-w-4xl mx-auto">
+            Cada bloco de horário durante a semana oferece uma janela de oportunidade única, ligada ao pico de atividade e à rotina do seu público. O gráfico compara o potencial de conversão de cada slot.
+        </p>
+        <div class="bg-gray-900 p-6 rounded-xl shadow-xl w-full">
+            <div class="chart-container h-96 sm:h-[400px]">
+                <canvas id="weeklyImpactChart"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Fluxo Estratégico (Diagrama HTML/CSS) --><section class="mb-12">
+        <h2 class="text-3xl font-bold mb-8 text-center text-[#F0E0FF]">3. O Conteúdo Certo para o Momento Certo</h2>
+        <p class="text-center text-lg mb-10 max-w-4xl mx-auto">
+            Alinhe o seu conteúdo ao estado mental e à atividade do seu seguidor. Abaixo, o fluxo de estratégia por período, implementado com containers HTML e estilização Tailwind.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+
+            <!-- Card 1: Manhã --><div class="bg-gray-900 p-6 rounded-xl shadow-lg border-t-4 border-[#7B00D3] relative">
+                <p class="text-xl font-bold text-[#A420FF] mb-2">7h – 9h (Manhã)</p>
+                <p class="text-sm text-gray-400 mb-4">Público: Acordando, antes de sair de casa.</p>
+                <h3 class="text-lg font-semibold text-white">OBJETIVO: ABERTURA</h3>
+                <ul class="list-disc pl-5 mt-2 text-sm text-[#F0E0FF]">
+                    <li>Mostrar produtos.</li>
+                    <li>Bastidores, rotina inicial.</li>
+                    <li>Chamadas leves para promoções.</li>
+                </ul>
+            </div>
+
+            <!-- Arrow 1 (only visible on large screens) --><div class="hidden md:flex items-center justify-center p-0 md:col-span-1">
+                <span class="text-4xl text-[#7B00D3]">➡️</span>
+            </div>
+
+            <!-- Card 2: Meio-dia --><div class="bg-gray-900 p-6 rounded-xl shadow-lg border-t-4 border-[#A420FF] relative md:col-span-2">
+                <p class="text-xl font-bold text-[#7B00D3] mb-2">11h30 – 13h (Almoço)</p>
+                <p class="text-sm text-gray-400 mb-4">Público: Intervalo, scroll no celular.</p>
+                <h3 class="text-lg font-semibold text-white">OBJETIVO: URGÊNCIA E CONFIANÇA</h3>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 mt-2 text-sm text-[#F0E0FF]">
+                    <li>• Provas sociais e depoimentos.</li>
+                    <li>• Ofertas rápidas (flash sales).</li>
+                    <li>• Conteúdo “olha o que chegou hoje”.</li>
+                    <li>• Gatilho de escassez.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mt-8">
+             <!-- Card 3: Meio da Tarde --><div class="bg-gray-900 p-6 rounded-xl shadow-lg border-t-4 border-[#A420FF] relative md:col-start-2 md:col-span-2">
+                <p class="text-xl font-bold text-[#A420FF] mb-2">15h – 17h (Tarde)</p>
+                <p class="text-sm text-gray-400 mb-4">Público: Queda de produtividade, buscando distração.</p>
+                <h3 class="text-lg font-semibold text-white">OBJETIVO: CONSOLIDAÇÃO</h3>
+                <ul class="list-disc pl-5 mt-2 text-sm text-[#F0E0FF]">
+                    <li>Lançar promoções e combos.</li>
+                    <li>Conteúdos de urgência e demonstrações de produto.</li>
+                    <li>Enquetes simples.</li>
+                </ul>
+            </div>
+
+            <!-- Arrow 2 (only visible on large screens) --><div class="hidden md:flex items-center justify-center p-0 md:col-span-1">
+                <span class="text-4xl text-[#7B00D3]">⬅️</span>
+            </div>
+
+            <!-- Card 4: Noite (The Best) --><div class="bg-gray-900 p-6 rounded-xl shadow-lg border-t-4 border-[#7B00D3] relative">
+                <p class="text-xl font-bold text-[#7B00D3] mb-2">19h – 22h (Noite)</p>
+                <p class="text-sm text-gray-400 mb-4">Público: Chegando em casa, relaxado no Instagram.</p>
+                <h3 class="text-lg font-semibold text-white">OBJETIVO: VENDER</h3>
+                <ul class="list-disc pl-5 mt-2 text-sm text-[#F0E0FF]">
+                    <li>Story de oferta forte (CTA) e Roteiro de vendas.</li>
+                    <li>Reforçar estoque e preços.</li>
+                    <li>Enquetes de conversão (Ex: "Qual você leva?").</li>
+                </ul>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Section 4: Finais de Semana --><section class="mb-12">
+        <h2 class="text-3xl font-bold mb-6 text-center text-[#F0E0FF]">4. Estratégia para o Fim de Semana</h2>
+        <p class="text-center text-lg mb-8 max-w-4xl mx-auto">
+            O público está mais relaxado, aumentando o potencial de visualização. Use o final de semana para aquecer a audiência para a próxima semana e fazer vendas de oportunidade.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+            <!-- Sábado Card --><div class="bg-gray-900 p-6 rounded-xl shadow-lg border-l-4 border-[#A420FF]">
+                <h3 class="text-2xl font-extrabold text-[#A420FF] mb-3">SÁBADO</h3>
+                <p class="text-4xl font-black text-white">9h–11h</p>
+                <p class="text-4xl font-black text-white mb-4">18h–22h</p>
+                <p class="text-gray-300">O público está mais relaxado e com tempo livre. É um ótimo dia para conteúdos que prendem a atenção e ofertas de último minuto.</p>
+            </div>
+
+            <!-- Domingo Card --><div class="bg-gray-900 p-6 rounded-xl shadow-lg border-l-4 border-[#7B00D3]">
+                <h3 class="text-2xl font-extrabold text-[#7B00D3] mb-3">DOMINGO</h3>
+                <p class="text-4xl font-black text-white">10h–11h</p>
+                <p class="text-4xl font-black text-white mb-4">19h–21h</p>
+                <p class="text-gray-300">Foque em aquecimento: agenda da semana, novidades que chegam segunda e pré-lançamentos de promoções. Prepare o estoque para a semana.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer - Espaço para Marca --><footer class="text-center mt-12 pt-8 border-t border-gray-800"> <!-- Ajustado para um cinza mais escuro --><p class="text-gray-500 text-sm">Espaço reservado para a sua marca.</p>
+    </footer>
+
+    <script>
+        /* CRITICAL REQUIREMENT: Label Wrapping (16-char logic) */
+        function wrapLabel(label) {
+            const maxLen = 16;
+            if (label.length <= maxLen) return label;
+
+            const words = label.split(' ');
+            let lines = [];
+            let currentLine = '';
+
+            words.forEach(word => {
+                if ((currentLine + ' ' + word).trim().length > maxLen) {
+                    if (currentLine) lines.push(currentLine.trim());
+                    currentLine = word + ' ';
+                } else {
+                    currentLine += word + ' ';
+                }
+            });
+            if (currentLine) lines.push(currentLine.trim());
+
+            return lines.length > 0 ? lines : [label];
+        }
+
+        /* CRITICAL REQUIREMENT: Chart Setup */
+        window.onload = function() {
+            const ctx = document.getElementById('weeklyImpactChart').getContext('2d');
+
+            const dataLabels = [
+                "7h-9h Manhã (Rotina, Bastidores)",
+                "11h30-13h Almoço (Ofertas Rápidas)",
+                "15h-17h Tarde (Queda de Produtividade)",
+                "19h-22h NOITE (MELHOR HORÁRIO)"
+            ];
+
+            const wrappedLabels = dataLabels.map(wrapLabel);
+            
+            // --- CORREÇÃO: Variável dataScores estava faltando ---
+            const dataScores = [75, 85, 80, 100]; 
+            // ---------------------------------------------------
+
+            // Cores vibrantes para o gráfico (Amarelo, Laranja, Amarelo, Laranja)
+            const dataColors = ['#FFD700', '#FF8C00', '#FFD700', '#FF8C00']; // Gold, DarkOrange
+
+            const chart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: wrappedLabels,
+                    datasets: [{
+                        label: 'Potencial de Conversão (Escala 0-100)',
+                        data: dataScores,
+                        backgroundColor: dataColors,
+                        borderColor: dataColors.map(color => color),
+                        borderWidth: 1,
+                        borderRadius: 8,
+                        barThickness: 30
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false, /* CRITICAL: Ensures chart respects container size */
+                    indexAxis: 'y', /* Horizontal Bar Chart */
+                    layout: {
+                        padding: 10
+                    },
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: {
+                                color: '#F0E0FF', /* Mantido roxo claro */
+                                font: { size: 14 }
+                            },
+                            grid: {
+                                color: 'rgba(164, 32, 255, 0.1)', /* Roxo com transparência */
+                                borderColor: 'rgba(164, 32, 255, 0.1)'
+                            }
+                        },
+                        y: {
+                            ticks: {
+                                color: '#F0E0FF', /* Mantido roxo claro */
+                                font: { size: 14 }
+                            },
+                            grid: {
+                                display: false
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        title: {
+                            display: true,
+                            text: 'Comparativo de Impacto por Faixa de Horário',
+                            color: '#F0E0FF', /* Mantido roxo claro */
+                            font: { size: 18 }
+                        },
+                        /* CRITICAL REQUIREMENT: Tooltip Callback */
+                        tooltip: {
+                            callbacks: {
+                                title: function(tooltipItems) {
+                                    const item = tooltipItems[0];
+                                    let label = item.chart.data.labels[item.dataIndex];
+                                    if (Array.isArray(label)) {
+                                        return label.join(' ');
+                                    } else {
+                                        return label;
+                                    }
+                                },
+                                label: function(context) {
+                                    return ` Impacto Estimado: ${context.parsed.x}%`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        };
+    </script>
+</body>
+</html>
